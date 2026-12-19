@@ -65,7 +65,7 @@ h3 { line-height: 1.2; }
 .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 .featured-card { transition: transform .28s ease, box-shadow .28s ease; }
 .featured-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px #17201d12; }
-.featured-card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1.25fr .75fr; }
+.featured-card:first-child, .featured-grid > .featured-card:last-child:nth-child(even) { grid-column: span 2; display: grid; grid-template-columns: 1.25fr .75fr; }
 .featured-card:first-child .project-visual { min-height: 480px; }
 .project-card-body { padding: 30px; }
 .project-card-meta { margin-bottom: 28px; display: flex; justify-content: space-between; color: var(--muted); font-family: ui-monospace, monospace; font-size: .72rem; }
@@ -92,6 +92,31 @@ h3 { line-height: 1.2; }
 .visual-storefront { --visual-bg: #ebdcd6; --visual-accent: #744755; }
 .visual-flagship { --visual-bg: #d0d0cf; --visual-accent: #292d34; }
 .visual-event { --visual-bg: #dfebc4; --visual-accent: #2e511f; }
+.project-cover, .project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #17201d20;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px #17201d18;
+}
+.project-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(16px, 3vw, 40px);
+  border-radius: 10px;
+  background: var(--visual-bg);
+}
+.project-gallery figure { min-width: 0; margin: 0; }
+.project-gallery figcaption { margin-top: 12px; color: var(--muted); font-size: .8rem; }
+.case-live-link + .case-meta { margin-top: 40px; }
+@media (max-width: 760px) {
+  .featured-grid > .featured-card:last-child:nth-child(even) { grid-column: auto; display: block; }
+  .project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .project-gallery figure:last-child { width: min(100%, 320px); margin-inline: auto; }
+}
 .preview-window, .workflow-screen {
   min-width: 0;
   overflow: hidden;

@@ -4,7 +4,7 @@ import { featuredProjects, projects } from "../src/data/projects";
 
 test("portfolio has the agreed project shape", () => {
   assert.equal(projects.length, 11);
-  assert.equal(featuredProjects.length, 5);
+  assert.equal(featuredProjects.length, 6);
   assert.equal(new Set(projects.map(({ slug }) => slug)).size, projects.length);
 });
 

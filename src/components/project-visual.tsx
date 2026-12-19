@@ -1,11 +1,12 @@
-import type { ProjectVisual as ProjectVisualType } from "@/data/projects";
+import Image from "next/image";
+import type { ProjectImage, ProjectVisual as ProjectVisualType } from "@/data/projects";
 import { hasWalkthrough, walkthroughs, type WalkthroughType } from "@/data/project-walkthroughs";
 
 const archiveVisuals = {
   experience: { title: "Customer feedback", rows: [["Product experience", "Setup instructions"], ["Support experience", "Helpful walkthrough"]], result: "Two scores, with evidence for each" },
   returns: { title: "Returns by product", rows: [["Antenna kits", "Fit and compatibility"], ["Accessories", "Changed requirements"]], result: "Recurring reasons by category" },
   marketplace: { title: "Find help nearby", rows: [["Browse providers", "Search by location"], ["Post a job", "Describe what you need"]], result: "Nomayini · Local services" },
-  storefront: { title: "ROWB Atelier", rows: [["The collection", "Editorial lookbook"], ["Product detail", "Fit and fabric"]], result: "Shopify theme prototype" },
+  storefront: { title: "ROWB Official", rows: [["Stone Collection", "Robes and loungewear"], ["Product detail", "Fit and fabric"]], result: "Public storefront" },
   flagship: { title: "DST Bresciani", rows: [["Explore tailoring", "Collections"], ["Shop the edit", "Premium menswear"]], result: "Shopify flagship concept" },
   event: { title: "Your Favorite Run", rows: [["Find your event", "Public event page"], ["Manage places", "Organizer dashboard"]], result: "Registration and capacity" },
 } as const;
@@ -22,7 +23,13 @@ function PreviewPanel({ heading, rows, result }: {
   </div>;
 }
 
-export function ProjectVisual({ type }: { type: ProjectVisualType }) {
+export function ProjectVisual({ type, cover }: { type: ProjectVisualType; cover?: ProjectImage }) {
+  if (cover) {
+    return <div className={`project-visual visual-${type}`} aria-hidden="true">
+      <Image className="project-cover" src={cover.src} width={cover.width} height={cover.height} alt="" sizes="(max-width: 760px) 90vw, 50vw" />
+    </div>;
+  }
+
   const preview = hasWalkthrough(type)
     ? walkthroughs[type].steps[0]
     : archiveVisuals[type];

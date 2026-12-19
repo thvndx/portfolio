@@ -6,7 +6,7 @@ import type { Project } from "@/data/projects";
 export function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
-      <ProjectVisual type={project.visual} />
+      <ProjectVisual type={project.visual} cover={project.gallery?.[0]} />
       <div className="project-card-body">
         <div className="project-card-meta"><span>{project.year}</span></div>
         <p className="eyebrow">{project.eyebrow}</p>
