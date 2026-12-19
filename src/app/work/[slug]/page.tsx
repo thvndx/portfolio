@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { ProjectWalkthrough } from "@/components/project-visual";
 import { hasWalkthrough } from "@/data/project-walkthroughs";
 import { featuredProjects, projectBySlug } from "@/data/projects";
@@ -23,7 +24,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const structured = { "@context": "https://schema.org", "@type": "CreativeWork", name: project.title, author: { "@type": "Person", name: "Conold Thando Chisinahama" }, dateCreated: project.year, description: project.summary };
   return <>
     <article className="case-study">
-      <header className="case-hero shell"><Link className="back-link" href="/work">← All work</Link><p className="eyebrow">{project.eyebrow}</p><h1>{project.title}</h1><p className="case-summary">{project.summary}</p><div className="case-meta"><div><span>Role</span><b>{project.role}</b></div><div><span>Year</span><b>{project.year}</b></div><div><span>Status</span><b>{project.status}</b></div></div></header>
+      <header className="case-hero shell">
+        <Link className="back-link" href="/work">← All work</Link>
+        <p className="eyebrow">{project.eyebrow}</p>
+        <h1>{project.title}</h1>
+        <p className="case-summary">{project.summary}</p>
+        {project.liveUrl && <a className="button case-live-link" href={project.liveUrl}>Visit {project.title} <ArrowUpRight /></a>}
+        <div className="case-meta"><div><span>Role</span><b>{project.role}</b></div><div><span>Year</span><b>{project.year}</b></div><div><span>Status</span><b>{project.status}</b></div></div>
+      </header>
+      {project.gallery && <section className={`shell project-gallery visual-${project.visual}`} aria-label={`${project.title} storefront screenshots`}>
+        {project.gallery.map(({ src, width, height, alt, caption }) => (
+          <figure key={src}>
+            <Image src={src} width={width} height={height} alt={alt} sizes={width > height ? "(max-width: 760px) 90vw, 65vw" : "(max-width: 760px) 320px, 25vw"} />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </section>}
       {hasWalkthrough(project.visual) && <ProjectWalkthrough type={project.visual} />}
       <div className="shell case-content">
         <aside><p className="eyebrow">Technology</p><div className="stack-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></aside>

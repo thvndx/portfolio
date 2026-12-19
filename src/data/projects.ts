@@ -6,6 +6,14 @@ export interface ProjectSection {
   body: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -22,6 +30,7 @@ export interface Project {
   disclosure: "sanitized-professional" | "public-personal" | "credited-collaboration";
   repositoryUrl?: string;
   liveUrl?: string;
+  gallery?: ProjectImage[];
   sections?: ProjectSection[];
 }
 
@@ -188,18 +197,43 @@ export const projects: Project[] = [
   },
   {
     slug: "rowb-atelier",
-    title: "ROWB Atelier",
-    eyebrow: "Editorial commerce experience",
+    title: "ROWB Official",
+    eyebrow: "Fashion and e-commerce",
     year: "2026",
-    status: "Storefront and theme prototype",
-    role: "Frontend development and Shopify theme translation",
-    summary: "A fashion storefront that carries an editorial design direction into a responsive Shopify Online Store 2.0 foundation.",
+    status: "Public storefront · separate theme draft",
+    role: "Storefront prototyping and Shopify theme development",
+    summary: "A South African loungewear storefront for the Stone Collection. My work covered the frontend prototype and a separate Shopify theme draft.",
     categories: ["Commerce", "Client work"],
     stack: ["React", "TypeScript", "Shopify Liquid", "CSS"],
-    outcomes: ["Translated a visual prototype into a theme architecture", "Improved mobile navigation and storefront polish", "Created a reusable brand asset system"],
-    featured: false,
+    outcomes: ["Refined the responsive storefront prototype", "Documented the move from prototype pages to Shopify templates", "Built reusable product and variant components in the draft theme"],
+    featured: true,
     visual: "storefront",
-    disclosure: "public-personal"
+    disclosure: "public-personal",
+    liveUrl: "https://rowbofficial.com/",
+    gallery: [
+      {
+        src: "/projects/rowb/live-home.webp",
+        width: 1440,
+        height: 859,
+        alt: "ROWB Official homepage with a close-up of the Short Stone Robe and a Shop Now button.",
+        caption: "Live storefront homepage on desktop"
+      },
+      {
+        src: "/projects/rowb/live-product.webp",
+        width: 420,
+        height: 821,
+        alt: "Mobile page for the Short Stone Robe with a full-length product photo and alternate-view thumbnails.",
+        caption: "Live Short Stone Robe page on mobile"
+      }
+    ],
+    sections: [
+      { title: "The live storefront", body: "ROWB Official sells short and long robes from its Stone Collection. The homepage brings collection photography and shopping links together so visitors can go from seeing the range to exploring a specific robe." },
+      { title: "Choosing a robe", body: "The public product pages show the garments from several angles and provide size information. The lookbook shows the robes worn by different models, while the size guide and customer care pages cover fit, delivery and returns." },
+      { title: "My frontend work", body: "I refined the existing visual prototype in React and TypeScript, working across the homepage, shop, product detail and lookbook. I also updated the shared navigation and mobile menu and built out the customer care page." },
+      { title: "Cart and product states", body: "I reworked the prototype cart drawer and moved cart behavior into shared state. The prototype used placeholder product data and simulated cart interactions so the team could review the shopping flow." },
+      { title: "Preparing for Shopify", body: "I documented how the prototype pages mapped to Shopify templates and what product information the store would need. That included variants, sizing, imagery and the details needed to replace placeholder product data." },
+      { title: "The separate theme draft", body: "I built an unpublished Shopify Online Store 2.0 scaffold with homepage, collection and product templates, plus reusable Liquid components for product cards, prices and variant selection. The screenshots and live link show the public ROWB Official storefront." }
+    ]
   },
   {
     slug: "dst-bresciani",
